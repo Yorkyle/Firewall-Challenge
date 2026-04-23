@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firewall Protocol Team Challenge</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #141b34;
+      --panel-2: #1b2545;
+      --text: #edf2ff;
+      --muted: #aab7d8;
+      --accent: #62d2ff;
+      --accent-2: #8bffb7;
+      --warn: #ffd166;
+      --danger: #ff7b7b;
+      --border: #2b3761;
+      --shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(98, 210, 255, 0.12), transparent 30%),
+        linear-gradient(180deg, #070b16, #0b1020 32%, #0d1430 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      font-size: clamp(1.8rem, 2.2vw, 2.5rem);
+      margin: 0 0 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+      max-width: 720px;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .stat {
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.9fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .main,
+    .side {
+      padding: 22px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: rgba(98,210,255,0.1);
+      border: 1px solid rgba(98,210,255,0.25);
+      color: #d9f7ff;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .scenario {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .scenario strong { color: #ffffff; }
+
+    .question-title {
+      font-size: 1.28rem;
+      margin: 0 0 8px;
+    }
+
+    .question-copy {
+      color: var(--muted);
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1.15fr 140px;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .protocol {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .protocol-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .protocol-port {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    select {
+      width: 100%;
+      appearance: none;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 13px 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(98,210,255,0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .primary {
+      background: linear-gradient(180deg, #64d6ff, #3ea9df);
+      color: #08111f;
+    }
+
+    .secondary {
+      background: #243257;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hint-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #ffe6a7, #ffc94b);
+      color: #2b1f00;
+      margin-bottom: 12px;
+    }
+
+    .hint-box,
+    .side-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hint-box h3,
+    .side-card h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+    }
+
+    .hint-list {
+      padding-left: 18px;
+      margin: 0;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent-2);
+      padding: 12px 14px;
+      background: rgba(139,255,183,0.08);
+      border-radius: 10px;
+      color: #e9fff2;
+      line-height: 1.5;
+      margin-top: 16px;
+    }
+
+    .error {
+      color: var(--danger);
+      font-weight: 700;
+      min-height: 24px;
+      margin-top: 10px;
+    }
+
+    .results-grid {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .review-card h3 {
+      margin: 0 0 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .good { color: var(--accent-2); font-weight: 700; }
+    .bad { color: var(--danger); font-weight: 700; }
+
+    .final-score {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .score-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .score-box .big {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      height: 10px;
+      flex: 1;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .dot.active,
+    .dot.done {
+      background: linear-gradient(180deg, #64d6ff, #3ea9df);
+    }
+
+    @media (max-width: 840px) {
+      .content { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; }
+      .stats,
+      .final-score { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1 class="title">Firewall Protocol Team Challenge</h1>
+        <p class="subtitle">A mini PBQ for small groups. Each page has its own hidden hint and its own bonus chance.</p>
+      </div>
+      <div class="stats">
+        <div class="stat panel">
+          <div class="stat-label">Pages</div>
+          <div class="stat-value" id="pageStat">1 of 2</div>
+        </div>
+        <div class="stat panel">
+          <div class="stat-label">Hints Used</div>
+          <div class="stat-value" id="hintsStat">0 / 2</div>
+        </div>
+        <div class="stat panel">
+          <div class="stat-label">Bonus Status</div>
+          <div class="stat-value" id="bonusStat">2 bonuses still possible</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content">
+      <section class="main panel" id="mainPanel"></section>
+
+      <aside class="side panel">
+        <button class="hint-btn" id="hintBtn">Click here for hint</button>
+
+        <div class="hint-box">
+          <h3>Hint Panel</h3>
+          <ol class="hint-list" id="hintList"></ol>
+          <p class="muted" id="hintEmpty">No hint revealed yet for this page.</p>
+        </div>
+
+        <div class="side-card">
+          <h3>Team Goal</h3>
+          <p class="muted">Choose <strong>Allow</strong> or <strong>Block</strong> for each protocol based on the business requirement on that page.</p>
+        </div>
+
+        <div class="side-card">
+          <h3>Scoring</h3>
+          <p class="muted">Each correct answer is worth 1 point. Each page is worth 4 points, plus a <strong>+1 page bonus</strong> if all 4 are correct and your team does <strong>not</strong> reveal that page’s hint.</p>
+        </div>
+
+        <div class="side-card">
+          <h3>Reminder</h3>
+          <p class="muted">A protocol can be secure and still be blocked if the business does not currently need it.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const protocols = [
+      { key: 'ssh', label: 'SSH', port: '22' },
+      { key: 'https', label: 'HTTPS', port: '443' },
+      { key: 'http', label: 'HTTP', port: '80' },
+      { key: 'rdp', label: 'RDP', port: '3389' }
+    ];
+
+    const pages = [
+      {
+        step: 1,
+        badge: 'Scenario 1',
+        title: 'Allow secure web traffic only',
+        copy: 'Your company wants users to reach the secure company website. Remote access is not allowed at this time.',
+        scenario: 'You are part of a junior SOC team. Your task is to update the firewall so that <strong>secure web traffic</strong> is allowed, while <strong>insecure traffic</strong> and <strong>remote administration traffic</strong> stay blocked.',
+        answers: {
+          ssh: 'Block',
+          https: 'Allow',
+          http: 'Block',
+          rdp: 'Block'
+        },
+        hint: 'HTTPS and HTTP both involve web traffic. Which one is secure?'
+      },
+      {
+        step: 2,
+        badge: 'Scenario 2',
+        title: 'Policy change: remote help desk access is now needed',
+        copy: 'The company still needs secure web access, but the Windows help desk is now working remotely and must support internal Windows computers.',
+        scenario: 'A new business requirement has arrived. The organization still needs <strong>secure web traffic</strong>, but now the <strong>remote Windows help desk</strong> must be able to access systems. Assume source restrictions are already handled elsewhere. Your task is only to choose which protocols should be <strong>allowed</strong> or <strong>blocked</strong>.',
+        answers: {
+          ssh: 'Block',
+          https: 'Allow',
+          http: 'Block',
+          rdp: 'Allow'
+        },
+        hint: 'SSH and RDP both allow remote access. Which one is typically used for Linux and which one is typically used for Windows?'
+      }
+    ];
+
+    const state = {
+      pageIndex: 0,
+      hintsUsedTotal: 0,
+      pageHintUsed: [false, false],
+      answers: [
+        { ssh: '', https: '', http: '', rdp: '' },
+        { ssh: '', https: '', http: '', rdp: '' }
+      ]
+    };
+
+    const mainPanel = document.getElementById('mainPanel');
+    const pageStat = document.getElementById('pageStat');
+    const hintsStat = document.getElementById('hintsStat');
+    const bonusStat = document.getElementById('bonusStat');
+    const hintBtn = document.getElementById('hintBtn');
+    const hintList = document.getElementById('hintList');
+    const hintEmpty = document.getElementById('hintEmpty');
+
+    function pageBonusesStillPossible() {
+      return state.pageHintUsed.filter(used => !used).length;
+    }
+
+    function updateTopStats() {
+      pageStat.textContent = state.pageIndex < 2 ? `${state.pageIndex + 1} of 2` : 'Complete';
+      hintsStat.textContent = `${state.hintsUsedTotal} / 2`;
+      const bonusesLeft = pageBonusesStillPossible();
+      bonusStat.textContent = bonusesLeft === 2
+        ? '2 bonuses still possible'
+        : bonusesLeft === 1
+          ? '1 bonus still possible'
+          : 'No bonuses left';
+      hintBtn.disabled = state.pageIndex >= 2 || state.pageHintUsed[state.pageIndex];
+    }
+
+    function renderHints() {
+      hintList.innerHTML = '';
+      if (state.pageIndex >= 2 || !state.pageHintUsed[state.pageIndex]) {
+        hintEmpty.style.display = 'block';
+        hintEmpty.textContent = state.pageIndex >= 2 ? 'Challenge complete. Review your results below.' : 'No hint revealed yet for this page.';
+      } else {
+        hintEmpty.style.display = 'none';
+        const li = document.createElement('li');
+        li.textContent = pages[state.pageIndex].hint;
+        hintList.appendChild(li);
+      }
+    }
+
+    function makeRow(protocol, pageIndex) {
+      const current = state.answers[pageIndex][protocol.key] || '';
+      return `
+        <div class="row">
+          <div class="protocol">
+            <div class="protocol-name">${protocol.label}</div>
+            <div class="protocol-port">Port ${protocol.port}</div>
+          </div>
+          <select data-key="${protocol.key}">
+            <option value="">Choose...</option>
+            <option value="Allow" ${current === 'Allow' ? 'selected' : ''}>Allow</option>
+            <option value="Block" ${current === 'Block' ? 'selected' : ''}>Block</option>
+          </select>
+        </div>
+      `;
+    }
+
+    function renderPage(pageIndex) {
+      updateTopStats();
+      renderHints();
+      const page = pages[pageIndex];
+      const hintStatus = state.pageHintUsed[pageIndex]
+        ? 'Hint used on this page — page bonus no longer possible.'
+        : 'No hint used yet on this page — page bonus still possible.';
+      mainPanel.innerHTML = `
+        <div class="progress">
+          <div class="dot ${pageIndex >= 0 ? 'done' : ''}"></div>
+          <div class="dot ${pageIndex >= 1 ? 'active' : ''}"></div>
+        </div>
+        <div class="badge-row">
+          <div class="badge">${page.badge}</div>
+          <div class="badge">4 Protocols</div>
+          <div class="badge">${hintStatus}</div>
+        </div>
+        <div class="scenario">${page.scenario}</div>
+        <h2 class="question-title">${page.title}</h2>
+        <p class="question-copy">${page.copy}</p>
+        <div class="grid">
+          ${protocols.map(p => makeRow(p, pageIndex)).join('')}
+        </div>
+        <div class="btn-row">
+          <button class="primary" id="nextBtn">${pageIndex === pages.length - 1 ? 'Finish Challenge' : 'Submit and Continue'}</button>
+          ${pageIndex > 0 ? '<button class="secondary" id="backBtn">Back</button>' : ''}
+        </div>
+        <div class="error" id="errorBox"></div>
+      `;
+
+      document.querySelectorAll('select').forEach(select => {
+        select.addEventListener('change', (e) => {
+          state.answers[pageIndex][e.target.dataset.key] = e.target.value;
+        });
+      });
+
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.addEventListener('click', () => {
+        const currentAnswers = state.answers[pageIndex];
+        const missing = protocols.some(p => !currentAnswers[p.key]);
+        const errorBox = document.getElementById('errorBox');
+        if (missing) {
+          errorBox.textContent = 'Please choose Allow or Block for all four protocols before continuing.';
+          return;
+        }
+        errorBox.textContent = '';
+        if (pageIndex < pages.length - 1) {
+          state.pageIndex += 1;
+          renderPage(state.pageIndex);
+        } else {
+          state.pageIndex = 2;
+          renderResults();
+        }
+      });
+
+      const backBtn = document.getElementById('backBtn');
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          state.pageIndex -= 1;
+          renderPage(state.pageIndex);
+        });
+      }
+    }
+
+    function scorePage(pageIndex) {
+      const correct = pages[pageIndex].answers;
+      const chosen = state.answers[pageIndex];
+      let points = 0;
+      const reviewRows = protocols.map(protocol => {
+        const expected = correct[protocol.key];
+        const actual = chosen[protocol.key];
+        const ok = expected === actual;
+        if (ok) points += 1;
+        return {
+          label: `${protocol.label} (${protocol.port})`,
+          actual,
+          expected,
+          ok
+        };
+      });
+      const bonus = points === 4 && !state.pageHintUsed[pageIndex] ? 1 : 0;
+      return { points, bonus, reviewRows };
+    }
+
+    function renderResults() {
+      updateTopStats();
+      renderHints();
+      const first = scorePage(0);
+      const second = scorePage(1);
+      const baseScore = first.points + second.points;
+      const bonus = first.bonus + second.bonus;
+      const total = baseScore + bonus;
+
+      mainPanel.innerHTML = `
+        <div class="badge-row">
+          <div class="badge">Challenge Complete</div>
+          <div class="badge">Answer review unlocked</div>
+        </div>
+        <h2 class="question-title">Results</h2>
+        <p class="question-copy">Your team has finished both policy scenarios. Review the results below and discuss why the correct rules changed between pages.</p>
+
+        <div class="final-score">
+          <div class="score-box">
+            <div class="stat-label">Base Score</div>
+            <div class="big">${baseScore} / 8</div>
+          </div>
+          <div class="score-box">
+            <div class="stat-label">Page 1 Bonus</div>
+            <div class="big">${first.bonus}</div>
+          </div>
+          <div class="score-box">
+            <div class="stat-label">Page 2 Bonus</div>
+            <div class="big">${second.bonus}</div>
+          </div>
+          <div class="score-box">
+            <div class="stat-label">Final Score</div>
+            <div class="big">${total} / 10</div>
+          </div>
+        </div>
+
+        <div class="callout"><strong>Key lesson:</strong> A protocol can be secure and still be blocked if the business does not need it. When the business requirement changes, the correct firewall choice can change too.</div>
+
+        <div class="results-grid">
+          <div class="review-card">
+            <h3>Scenario 1 Review</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Protocol</th>
+                  <th>Your Team</th>
+                  <th>Correct</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${first.reviewRows.map(row => `
+                  <tr>
+                    <td>${row.label}</td>
+                    <td>${row.actual}</td>
+                    <td>${row.expected}</td>
+                    <td class="${row.ok ? 'good' : 'bad'}">${row.ok ? 'Correct' : 'Not correct'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+            <p class="muted" style="margin-top:12px;">Page 1 bonus: <strong>${first.bonus}</strong></p>
+          </div>
+
+          <div class="review-card">
+            <h3>Scenario 2 Review</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Protocol</th>
+                  <th>Your Team</th>
+                  <th>Correct</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${second.reviewRows.map(row => `
+                  <tr>
+                    <td>${row.label}</td>
+                    <td>${row.actual}</td>
+                    <td>${row.expected}</td>
+                    <td class="${row.ok ? 'good' : 'bad'}">${row.ok ? 'Correct' : 'Not correct'}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+            <p class="muted" style="margin-top:12px;">Page 2 bonus: <strong>${second.bonus}</strong></p>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="primary" id="restartBtn">Play Again</button>
+        </div>
+      `;
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        state.pageIndex = 0;
+        state.hintsUsedTotal = 0;
+        state.pageHintUsed = [false, false];
+        state.answers = [
+          { ssh: '', https: '', http: '', rdp: '' },
+          { ssh: '', https: '', http: '', rdp: '' }
+        ];
+        renderPage(0);
+      });
+    }
+
+    hintBtn.addEventListener('click', () => {
+      if (state.pageIndex >= 2 || state.pageHintUsed[state.pageIndex]) return;
+      state.pageHintUsed[state.pageIndex] = true;
+      state.hintsUsedTotal += 1;
+      renderPage(state.pageIndex);
+    });
+
+    renderPage(0);
+  </script>
+</body>
+</html>
